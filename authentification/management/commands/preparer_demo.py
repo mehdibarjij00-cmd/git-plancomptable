@@ -8,6 +8,7 @@ import os
 from datetime import timedelta
 
 from django.contrib.auth.models import User
+from django.core.management import call_command
 from django.core.management.base import BaseCommand
 from django.db import transaction
 from django.utils import timezone
@@ -35,6 +36,7 @@ class Command(BaseCommand):
 
     @transaction.atomic
     def handle(self, *args, **options):
+        call_command("loaddata", "authentification/fixtures/comptes.json", verbosity=0)
         self.proteger_admin()
         self.creer_demo()
 
