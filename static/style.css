@@ -201,3 +201,48 @@ footer {
 }
 
 
+
+/* --- Petits écrans : le titre au-dessus, le formulaire en dessous --- */
+@media (max-width: 991px) {
+    section#formHolder {
+        padding: 20px 0;
+    }
+
+    .brand,
+    .form {
+        float: none;
+        width: 100%;
+        right: 0;
+    }
+
+    .brand {
+        min-height: 180px;
+    }
+
+    .brand .heading {
+        width: 100%;
+    }
+
+    .brand .heading h2 {
+        font-size: 34px;
+    }
+
+    .form {
+        padding: 0;
+    }
+
+    .form .form-peice {
+        position: static;
+        width: 100%;
+        min-height: 0;
+        margin-top: 0;
+        padding: 30px 0 40px;
+    }
+
+    .form form {
+        position: static;
+        transform: none;
+        width: 100%;
+        padding: 0 25px;
+    }
+}

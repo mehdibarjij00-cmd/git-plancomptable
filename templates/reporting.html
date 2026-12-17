@@ -43,7 +43,7 @@
                 <i class="fas fa-file-invoice-dollar me-2"></i> Facturation
             </a>            
             <a href="{% url 'reporting' %}" class="{% if request.resolver_match.url_name == 'reporting' %}active{% endif %}"><i class="fas fa-chart-pie me-2"></i> Reporting</a>
-            <a href="{% url 'administration_custom' %}" class="{% if request.resolver_match.url_name == 'administration_custom' %}active{% endif %}"><i class="fas fa-users-cog me-2"></i> Administration</a>
+            {% if request.user.is_superuser %}<a href="{% url 'administration_custom' %}" class="{% if request.resolver_match.url_name == 'administration_custom' %}active{% endif %}"><i class="fas fa-users-cog me-2"></i> Administration</a>{% endif %}
 
         
         </div>
